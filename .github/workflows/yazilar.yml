@@ -1,0 +1,28 @@
+# GitHub'daki haftalık iş: Substack yazılarını çeker, yazilar.json değiştiyse kaydeder ve siteyi yeniden yayınlar.
+# Yeri: yayin/.github/workflows/yazilar.yml (betik: yayin/.github/substack.py = tools/substack.py'nin kopyası).
+# Sayfa açılışta yazilar.json'ı okuyup Yazılar kartlarına en yeni yazıları yerleştirir.
+name: Substack yazilari
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # her pazartesi 06:00 UTC = 09:00 Türkiye
+  workflow_dispatch:       # GitHub'da "Run workflow" ile elle de çalışır
+permissions:
+  contents: write
+  pages: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/substack.py yazilar.json
+      - name: Degistiyse kaydet ve siteyi yeniden yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- yazilar.json; then echo "Yeni yazi yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yazilar.json
+          git commit -m "Substack yazilari guncellendi"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages derlemesi istenemedi; push zaten tetiklemis olabilir"
