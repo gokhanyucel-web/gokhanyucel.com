@@ -481,7 +481,7 @@ D.patches.forEach(p=>{p.el=$('#p-'+p.id);p.vis=true});
 /* Yazılar: GitHub'daki haftalık iş yazilar.json'ı Substack'ten günceller; sayfa en yenilerini kartlara ve okuyucuya koyar */
 let YZL=D.yazilar||[];
 if(PM.yazilar)fetch('yazilar.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(L=>{
-  if(!Array.isArray(L)||!L.length)return;YZL=L;const p=PM.yazilar,S=p.items.filter(it=>it.clip&&it.clip.cls==='yz');
+  if(!Array.isArray(L)||!L.length)return;YZL=L.map(y=>y.b?y:(D.yazilar||[]).find(z=>z.u===y.u)||y);const p=PM.yazilar,S=p.items.filter(it=>it.clip&&it.clip.cls==='yz');
   if(S.every((it,i)=>!L[i]||it.clip.u===L[i].u))return;
   S.forEach((it,i)=>{if(L[i])it.clip=yzClip(L[i],i)});
   p.el.querySelectorAll('.clip.yz').forEach(e=>e.remove());p.el.insertAdjacentHTML('beforeend',S.map(clipHTML).join(''));
