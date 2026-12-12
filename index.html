@@ -422,7 +422,7 @@ function itemsHTML(p){
 /* TV */
 const TG=D.tv,TVK=1.2,TVS={w:TG.W*TVK,h:TG.H*TVK},TVW={x:(PM.tv.w-TG.W*TVK)/2,y:40};
 const CHN=[
- {n:'REKLAM',c:[['r05','w'],['r01','w'],['r07','w'],['r09','w'],['n01','f'],['r02','w'],['r08','w'],['r06','w'],['r03','w'],['r10','w'],['b01','f']]},
+ {n:'REKLAM',c:[['r05','w'],['r01','w'],['r07','w'],['r09','w'],['n01','f'],['r02','w'],['r08','w'],['r03','w'],['r10','w'],['b01','f'],['r06','w']]},
  {n:'ANİMASYON',c:[['a01','w'],['a04','c'],['i_ufo','w'],['a02','w'],['i_vampir','w'],['i_shark','w'],['a06','w'],['a05','c']]},
  {n:'ARŞİV',c:[['o11060225','f'],['o11060460','f'],['o16164708','f'],['o11060533','f'],['o11060610','f'],['o22624244','f'],['o11061018','f'],['o11061139','f']]}
 ];
@@ -897,6 +897,7 @@ function startIntro(){
   if(introStage)return;introStage=1;tlog('giriş başladı');
   if(reduce){setView(overview());clampCam();paint();intro.classList.add('off');endIntro();return}
   intro.classList.add('off');
+  try{if(!cc&&!prog[0]){tvv.currentTime=0;tvv.play().catch(()=>{})}}catch(_){}  // perde kalkınca açılış filmi baştan (Gökhan, 12 Aralık)
   try{const r=worldRect(scr);setView({cx:r.x+r.w/2,cy:r.y+r.h/2,s:Math.min(sMax,Math.max(vw/r.w,vh/r.h)*1.03)});paint();showOSD(2400)}catch(e){tlog('giriş yakınlaşması: '+e.message)}
   introT=setTimeout(pullBack,1900);
 }
