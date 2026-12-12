@@ -68,7 +68,7 @@ a.it{cursor:pointer;color:inherit;text-decoration:none}
 .ib .ibn{position:absolute;right:46px;top:34px;font:800 64px/1 var(--jf);color:#fff}
 .ib b{font:800 104px/.86 var(--jf);letter-spacing:-.02em;margin:auto 0 22px}
 .ib p{font:600 30px/1.2 var(--jf);color:#3fe08a;margin:0}
-.bio{justify-content:center;padding:0 6%;color:var(--ink)}
+.bio{justify-content:center;padding:0 calc(var(--u)*12);color:var(--ink)}
 .bio .bmore{align-self:flex-start;margin-top:calc(var(--u)*3);padding:calc(var(--u)*2.4) calc(var(--u)*4.4);border:0;border-radius:999px;background:var(--ink);color:var(--cream);font:500 calc(var(--u)*4)/1 var(--jf);cursor:pointer}
 .bio .bmore:hover{background:#3a332c}
 .story{max-width:720px;max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);padding:44px 54px 40px;border-radius:14px;font:400 19px/1.6 Newsreader,Georgia,serif}
@@ -396,7 +396,7 @@ function shell(p,inner){
 }
 function textCard(it){
   const b=box(it.x,it.y,it.w,it.h);
-  if(it.k==='hk-text')return `<div class="tc bio" style="${b};--u:${it.w/100}px"><img class="bav" src="${AV}" alt=""><h2>Gökhan Yücel</h2><p>Kreatif direktör ve yazar. Reklam, kitap, müzik ve oyun arasında gidip geliyor.</p><p class="ln"><a href="https://fikret.biz" target="_blank" rel="noopener">fikret.biz</a><a href="https://www.linkedin.com/in/gyucel/" target="_blank" rel="noopener">linkedin.com/in/gyucel</a><a href="${PROFILE}" target="_blank" rel="noopener">x.com/gokhanyucel</a><a href="https://www.instagram.com/gokhanyucel/" target="_blank" rel="noopener">instagram.com/gokhanyucel</a></p><button class="bmore">Hikayemi oku →</button></div>`;
+  if(it.k==='hk-text')return `<div class="tc bio" style="${b};--u:${it.w/100}px"><img class="bav" src="${AV}" alt=""><h2>Gökhan Yücel</h2><p>Reklam, kitap, müzik ve oyun arasında gidip geliyor.</p><p class="ln"><a href="https://fikret.biz" target="_blank" rel="noopener">fikret.biz</a><a href="https://www.linkedin.com/in/gyucel/" target="_blank" rel="noopener">linkedin.com/in/gyucel</a><a href="${PROFILE}" target="_blank" rel="noopener">x.com/gokhanyucel</a><a href="https://www.instagram.com/gokhanyucel/" target="_blank" rel="noopener">instagram.com/gokhanyucel</a></p><button class="bmore">Hikayemi oku →</button></div>`;
   const n=it.t.slice(0,3),rest=it.t.slice(4)||'YouTube’da izle';
   return `<a class="it tc ib" href="${it.u}" target="_blank" rel="noopener" style="${b}" data-tip="${esc(it.t)}" data-sub="${esc(it.date||'')}"><span class="ibn">${esc(n)}</span><b>ilham<br>bakanlığı</b><p>${esc(rest)}</p><span class="yt">YouTube</span></a>`;
 }
